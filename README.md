@@ -7,8 +7,8 @@ Mapa satelital con rodeos arrastrables, ubicados solo por GPS (sin asignar a lot
 
 ## Publicación
 
-- **GitHub Pages** (estático): https://jmcafferata.github.io/mers-online-mapa/ — sin `api/`, quedan Esri/Google y los rodeos se guardan en el navegador. La app detecta la falta de backend y oculta Sentinel-2.
-- **Vercel** (con `api/`): habilita Sentinel-2 y el guardado compartido.
+- **GitHub Pages** (estático): https://jmcafferata.github.io/mers-online-mapa/ — sin `api/` propio; los rodeos se guardan en el navegador. Las imágenes Sentinel-2 (color natural, NDVI, falso color, humedad, con selector de fechas) se piden al backend indicado en `config.js` (`sentinelBase`, hoy `https://la-baya.vercel.app`).
+- **Vercel** (con `api/`): dejá `sentinelBase` vacío en `config.js` y cargá `SH_CLIENT_ID`/`SH_CLIENT_SECRET`; habilita además el guardado compartido de rodeos.
 
 ## Desarrollo
 

@@ -34,10 +34,11 @@ const shAttrib =
   'Imagery &copy; <a href="https://www.sentinel-hub.com/" target="_blank">Sentinel Hub / ESA</a>';
 
 let s2SelectedDate = null; // YYYY-MM-DD; null = imagen más reciente por tile
+const SENTINEL_BASE = ((window.MERS_CONFIG && window.MERS_CONFIG.sentinelBase) || "").replace(/\/$/, "");
 
 function shTileUrl(layer) {
   const date = s2SelectedDate ? `&date=${s2SelectedDate}` : "";
-  return `api/sentinel-proxy?layers=${layer}&x={x}&y={y}&z={z}&maxcc=30${date}`;
+  return `${SENTINEL_BASE}/api/sentinel-proxy?layers=${layer}&x={x}&y={y}&z={z}&maxcc=30${date}`;
 }
 
 function shLayer(layer) {
@@ -54,10 +55,10 @@ const shLayers = {
 const lotesLayer = L.layerGroup(); // referencia visual, no interactiva
 const rodeosLayer = L.layerGroup().addTo(map);
 
-// Sentinel-2 necesita el backend (api/). Sin él (ej. GitHub Pages) quedan solo Esri y Google.
-function setupLayers(apiAvailable) {
+// Sentinel-2 necesita un backend con credenciales: el api/ propio o SENTINEL_BASE (config.js).
+function setupLayers(sentinelAvailable) {
   const base = { "🛰 Esri / Maxar": sateliteEsri, "🛰 Google Satélite": sateliteGoogle };
-  if (apiAvailable) {
+  if (sentinelAvailable) {
     Object.assign(base, {
       "🌿 S2 Color Natural (reciente)": shLayers.TRUE_COLOR,
       "📊 S2 NDVI (vegetación)": shLayers.NDVI,
@@ -65,7 +66,7 @@ function setupLayers(apiAvailable) {
       "💧 S2 Índice de Humedad": shLayers.MOISTURE_INDEX,
     });
   }
-  (apiAvailable ? shLayers.TRUE_COLOR : sateliteEsri).addTo(map);
+  (sentinelAvailable ? shLayers.TRUE_COLOR : sateliteEsri).addTo(map);
   L.control
     .layers(base, { "🐄 Rodeos": rodeosLayer, "🟩 Lotes": lotesLayer }, { position: "topright", collapsed: true })
     .addTo(map);
@@ -118,7 +119,7 @@ async function cargarFechasS2(bounds) {
       maxy: bounds.getNorth().toFixed(6),
       maxcc: 30,
     });
-    const r = await fetch(`api/sentinel-date?${params}`);
+    const r = await fetch(`${SENTINEL_BASE}/api/sentinel-date?${params}`);
     if (!r.ok) return;
     const j = await r.json();
     if (j.dates && j.dates.length) {
@@ -396,7 +397,7 @@ document.addEventListener("keydown", (e) => {
 // ── Inicio ─────────────────────────────────────────────────────────────────
 (async function init() {
   const [lotesBounds, lista] = await Promise.all([cargarLotes(), loadRodeos()]);
-  setupLayers(apiAvailable);
+  setupLayers(apiAvailable || !!SENTINEL_BASE);
   lista.forEach((r) => addRodeo(r));
   showStorageStatus();
 
@@ -408,5 +409,5 @@ document.addEventListener("keydown", (e) => {
     map.setView([-34.6, -58.4], 5);
   }
 
-  if (lotesBounds && apiAvailable) cargarFechasS2(lotesBounds);
+  if (lotesBounds && (apiAvailable || SENTINEL_BASE)) cargarFechasS2(lotesBounds);
 })();
