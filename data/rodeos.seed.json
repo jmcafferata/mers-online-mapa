@@ -1,0 +1,56 @@
+[
+  {
+    "id": "r1",
+    "nombre": "Vaca Serv JJA",
+    "cabezas": 330,
+    "color": "#3b82f6",
+    "lat": -33.975683,
+    "lng": -61.987229,
+    "notas": ""
+  },
+  {
+    "id": "r2",
+    "nombre": "Vaca Serv NDE",
+    "cabezas": 330,
+    "color": "#f59e0b",
+    "lat": -33.986666,
+    "lng": -62.038036,
+    "notas": ""
+  },
+  {
+    "id": "r3",
+    "nombre": "Novillitos",
+    "cabezas": 315,
+    "color": "#e879f9",
+    "lat": -33.989735,
+    "lng": -62.024896,
+    "notas": ""
+  },
+  {
+    "id": "r4",
+    "nombre": "Vaquillona",
+    "cabezas": 320,
+    "color": "#ef4444",
+    "lat": -33.988367,
+    "lng": -62.008118,
+    "notas": ""
+  },
+  {
+    "id": "r5",
+    "nombre": "Vaquillonas c/s",
+    "cabezas": 100,
+    "color": "#06b6d4",
+    "lat": -33.956584,
+    "lng": -61.996017,
+    "notas": ""
+  },
+  {
+    "id": "r6",
+    "nombre": "Novillos",
+    "cabezas": 100,
+    "color": "#a3e635",
+    "lat": -33.982162,
+    "lng": -62.0127,
+    "notas": ""
+  }
+]

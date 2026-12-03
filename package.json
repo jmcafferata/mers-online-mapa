@@ -1,0 +1,12 @@
+{
+  "name": "mers-online",
+  "version": "1.0.0",
+  "description": "MERS Online — mapa satelital con rodeos arrastrables",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
